@@ -1,21 +1,93 @@
-# Portfolio 3.0
-React, Tailwind, Framer Motion, Three.js, FastAPI, LangChain BM25 retrieval and Groq. The project diagrams are conceptual, not screenshots. No invented model metrics. Resume download is not enabled because no current PDF was supplied.
+<div align="center">
 
-## Local setup
-Node 18+ and Python 3.11 recommended. Run `npm install`, then `npm run dev`. In a second terminal run `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r requirements.txt`, `cp .env.example .env`, fill in GROQ_API_KEY locally, and run `uvicorn api.index:app --reload --port 8000`. Vite proxies API calls. Never put the key in a VITE_ variable or commit .env.
+# Portfolio
 
-## Vercel
-Push this folder to a new GitHub repository. Import into Vercel, choose Vite, build `npm run build`, output `dist`. Set GROQ_API_KEY and optionally GROQ_MODEL in project environment variables, deploy. The included rewrite targets the Python FastAPI function. Verify /api/health and chat after deployment. If Python function hosting fails, host FastAPI separately and configure a same-origin proxy or approved CORS and VITE_API_URL. The local per-process rate limiter is only a basic safeguard; use a shared rate limiter and provider spend limits before public launch. Chat sends questions and selected public facts to Groq; do not submit personal information. Retrieval is lexical BM25, not vector embeddings, to keep serverless cold starts smaller.
+**My personal portfolio: an interactive 3D hero, an AI assistant that answers questions about my work, and a live gallery of my GitHub repositories.**
 
-## Personalize
-Edit src/main.jsx and api/index.py together. Add actual screenshots, measured evaluation metrics, and a current resume PDF before adding a download link. Check all external links. No deployment has been performed by the assistant.
+<br>
 
-## Version 4 updates
-Includes recruiter summary, public resume download, full-screen neural background, expanded skills and education, and a local lexical cosine similarity playground. The deployed resume matcher opens externally. Churn and sentiment inference are not bundled. The resume PDF contains personal contact information; remove or redact it before public deployment if desired. The AI assistant requires a server-side GROQ_API_KEY and uses BM25 retrieval. Production deployment and browser testing remain to be completed. Do not commit .env.
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js" />
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white" alt="LangChain" />
+<img src="https://img.shields.io/badge/Groq-F55036?style=flat-square" alt="Groq" />
 
-## Version 5 additions
-- Three.js metallic torus-knot sculpture replaces the neural network. Reduced-motion users receive a static rendering.
-- Three curated pinned projects plus a paginated live gallery of all public GitHub repositories, including forks and archived repositories. GitHub's unauthenticated API can be rate limited; a retry and profile link are provided.
-- Repository statistics, search, language filters and sorting. No GitHub token required.
-- Resume download in header and hero. The supplied resume contains a phone number; review before public deployment.
-- Existing assistant, lexical similarity experiment and recruiter mode retained. Real churn and sentiment inference and actual project screenshots still require assets and hosting.
+</div>
+
+---
+
+## ✨ Features
+
+- **3D hero:** a metallic Three.js torus-knot sculpture. Visitors who prefer reduced motion get a static rendering.
+- **AI assistant:** a chat that answers questions about my projects and background using BM25 retrieval over curated public facts and a Groq-hosted LLM.
+- **Recruiter summary:** a quick overview of skills, projects and education.
+- **Projects:** three curated pinned projects plus a paginated live gallery of all my public GitHub repositories, with statistics, search, language filters and sorting. No GitHub token is needed.
+- **Similarity playground:** a small in-browser experiment that compares two texts with lexical cosine similarity.
+- **Resume download** in the header and hero.
+- Skills and education sections.
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React, Vite, Tailwind CSS, Framer Motion, Three.js
+- **Backend:** FastAPI (Python)
+- **Retrieval:** LangChain with BM25 (lexical search, not vector embeddings, to keep serverless cold starts small)
+- **LLM:** Groq
+- **Hosting:** Vercel
+
+## 💻 Run Locally
+
+Node 18+ and Python 3.11 are recommended.
+
+**Frontend**
+```bash
+npm install
+npm run dev
+```
+
+**Backend** (in a second terminal)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+Open `.env` and set `GROQ_API_KEY`, then start the API:
+```bash
+uvicorn api.index:app --reload --port 8000
+```
+
+Vite proxies API calls to the backend. Never put the key in a `VITE_` variable and never commit `.env`.
+
+## 🚀 Deploy on Vercel
+
+1. Push this folder to a GitHub repository and import it into Vercel.
+2. Choose the **Vite** preset, build command `npm run build`, output directory `dist`.
+3. Add `GROQ_API_KEY` (and optionally `GROQ_MODEL`) under **Environment Variables**.
+4. Deploy, then check `/api/health` and try the chat.
+
+The included rewrite points to the Python FastAPI function. If Python function hosting fails, host FastAPI separately and use a same-origin proxy, or configure CORS and `VITE_API_URL`.
+
+## 🔒 Security and Privacy
+
+- The Groq key stays server-side only.
+- The built-in rate limiter is per process, so it is only a basic safeguard. Before a public launch, use a shared rate limiter and set spend limits with the provider.
+- Chat sends questions and selected public facts to Groq. Visitors should not submit personal information.
+- The GitHub gallery uses the unauthenticated GitHub API, which can be rate limited. A retry button and a profile link are provided.
+
+## ⚠️ Current Limitations
+
+- Project diagrams are conceptual illustrations, not screenshots.
+- The live Resume/JD Matcher opens in a new tab. The churn and sentiment models are not bundled into this site.
+- No model metrics are shown, because none are published yet.
+
+## 🛠️ Customize
+
+Edit `src/main.jsx` and `api/index.py` together so the site and the assistant's facts stay in sync. Before launching, add real screenshots, measured evaluation metrics, and a current resume PDF.
+
+## 👤 Author
+
+**Naman Vats**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Namanvats24-bd93f9?style=flat-square&logo=github&logoColor=white&labelColor=282a36)](https://github.com/Namanvats24)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Naman_Vats-ff79c6?style=flat-square&logo=linkedin&logoColor=white&labelColor=282a36)](https://www.linkedin.com/in/naman-vats-191954340)
