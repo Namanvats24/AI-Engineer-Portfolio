@@ -356,11 +356,11 @@ footer {
     white-space: pre-wrap
 }
 
-.messages div {
+.messages>div {
     margin: 12px 0;
     padding: 10px;
     background: #14141e;
-    border-radius: 8px
+    border-radius: 8px;
 }
 
 .overlay {
@@ -836,4 +836,59 @@ section {
     .hero h1 {
         font-size: clamp(48px, 12vw, 80px)
     }
+}
+
+.markdown-content {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.markdown-content strong {
+    color: #bd93f9;
+    font-weight: 600;
+}
+
+.markdown-content ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.markdown-content li {
+    margin-bottom: 8px;
+}
+
+.markdown-content p {
+    margin: 8px 0;
+}
+
+.markdown-content a {
+    color: #8be9fd;
+    text-decoration: underline;
+}
+
+.markdown-content {
+    white-space: normal;
+}
+
+.markdown-content ol {
+    list-style: decimal;
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+    color: #bd93f9;
+    font-size: 16px;
+    letter-spacing: normal;
+    margin: 12px 0 8px;
+}
+
+.markdown-content code {
+    background: #282a36;
+    color: #50fa7b;
+    padding: 2px 5px;
+    border-radius: 4px;
 }
