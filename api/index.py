@@ -116,8 +116,26 @@ def chat(body: Query, request: Request):
 
     limits[key].append(now)
 
-    # Check API configuration
-    api_key = os.getenv("GROQ_API_KEY")
+    # ======================================
+    # SANITIZE GROQ CONFIGURATION
+    # ======================================
+
+    raw_key = os.getenv("GROQ_API_KEY", "")
+
+    # Remove accidental spaces and newlines
+    api_key = raw_key.strip()
+
+    # Remove accidental surrounding quotation marks
+    if (
+        len(api_key) >= 2
+        and api_key[0] == api_key[-1]
+        and api_key[0] in ("'", '"')
+    ):
+        api_key = api_key[1:-1].strip()
+
+    # Remove accidental Bearer prefix
+    if api_key.lower().startswith("bearer "):
+        api_key = api_key[7:].strip()
 
     if not api_key:
         logger.error("GROQ_API_KEY is not configured")
@@ -127,12 +145,41 @@ def chat(body: Query, request: Request):
             detail="AI not configured"
         )
 
+    # Validate API key without exposing its value
+    if (
+        not api_key.startswith("gsk_")
+        or any(
+            ord(char) < 33 or ord(char) > 126
+            for char in api_key
+        )
+    ):
+        logger.error(
+            "GROQ_API_KEY contains invalid characters "
+            "or has an unexpected format"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="AI credentials incorrectly configured"
+        )
+
     model_name = os.getenv(
         "GROQ_MODEL",
         "openai/gpt-oss-120b"
+    ).strip().strip("'\"").strip()
+
+    if not model_name:
+        model_name = "openai/gpt-oss-120b"
+
+    logger.info(
+        "Groq configuration validated. Key sanitized: %s",
+        raw_key != api_key
     )
 
-    logger.info("Starting Groq request using model: %s", model_name)
+    logger.info(
+        "Starting Groq request using model: %s",
+        model_name
+    )
 
     try:
 
@@ -171,7 +218,7 @@ Portfolio context:
             ("human", "{question}")
         ])
 
-        # Initialize Groq
+        # Initialize Groq using the sanitized API key
         model = ChatGroq(
             api_key=api_key,
             model=model_name,
@@ -205,23 +252,42 @@ Portfolio context:
             status
         )
 
-        # Detailed connection diagnostics
-        # Do not log API keys or authorization headers.
+        # Safe connection diagnostics
+        # Never log raw authorization headers or API keys
 
         cause = exc.__cause__ or exc.__context__
         seen = {id(exc)}
+
+        protocol_error = False
 
         while cause is not None and id(cause) not in seen:
 
             seen.add(id(cause))
 
+            error_type = type(cause).__name__
+
             logger.error(
                 "Groq underlying error: %s | errno=%s",
-                type(cause).__name__,
+                error_type,
                 getattr(cause, "errno", None)
             )
 
+            if error_type == "LocalProtocolError":
+                protocol_error = True
+
             cause = cause.__cause__ or cause.__context__
+
+        if protocol_error:
+
+            logger.error(
+                "HTTP protocol error detected. "
+                "Check request headers and environment configuration."
+            )
+
+            raise HTTPException(
+                status_code=502,
+                detail="AI request configuration error"
+            )
 
         # Authentication errors
         if status in (401, 403):
@@ -244,18 +310,18 @@ Portfolio context:
                 detail="AI model or request configuration rejected"
             )
 
-        # Connection errors
-        if type(exc).__name__ == "APIConnectionError":
-            raise HTTPException(
-                status_code=502,
-                detail="AI server connection failed"
-            )
-
         # Timeout errors
         if type(exc).__name__ == "APITimeoutError":
             raise HTTPException(
                 status_code=504,
                 detail="AI request timed out. Please try again."
+            )
+
+        # Connection errors
+        if type(exc).__name__ == "APIConnectionError":
+            raise HTTPException(
+                status_code=502,
+                detail="AI server connection failed"
             )
 
         raise HTTPException(
@@ -299,7 +365,7 @@ def repositories():
         "User-Agent": "portfolio-repositories"
     }
 
-    token = os.getenv("GITHUB_TOKEN")
+    token = os.getenv("GITHUB_TOKEN", "").strip()
 
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -310,7 +376,7 @@ def repositories():
 
         rows = []
 
-        # Fetch all public repositories
+        # Fetch public GitHub repositories
         for page in range(1, 11):
 
             url = (
@@ -353,7 +419,7 @@ def repositories():
             if len(batch) < 100:
                 break
 
-        # Update cache
+        # Update repository cache
         _repo_cache = rows
         _repo_time = time.monotonic()
 
