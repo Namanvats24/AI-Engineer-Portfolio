@@ -184,7 +184,7 @@ def chat(body: Query, request: Request):
     try:
 
         # Retrieve relevant portfolio information
-        documents = retriever.invoke(body.question)
+        documents = facts
 
         context = "\n".join(
             document.page_content
