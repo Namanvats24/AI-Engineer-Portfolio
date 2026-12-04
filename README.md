@@ -6,6 +6,12 @@
 
 <br>
 
+<a href="https://naman-vats-portfolio.vercel.app/">
+  <img src="https://img.shields.io/badge/🚀_Live_Site-Open_Portfolio-bd93f9?style=for-the-badge&labelColor=282a36" alt="Live Site" />
+</a>
+
+<br><br>
+
 <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
 <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white" alt="Three.js" />
@@ -16,6 +22,10 @@
 </div>
 
 ---
+
+## 🔗 Live Site
+
+👉 **https://naman-vats-portfolio.vercel.app/**
 
 ## ✨ Features
 
@@ -38,6 +48,11 @@
 ## 💻 Run Locally
 
 Node 18+ and Python 3.11 are recommended.
+
+```bash
+git clone https://github.com/Namanvats24/AI-Engineer-Portfolio.git
+cd AI-Engineer-Portfolio
+```
 
 **Frontend**
 ```bash
@@ -71,19 +86,28 @@ The included rewrite points to the Python FastAPI function. If Python function h
 ## 🔒 Security and Privacy
 
 - The Groq key stays server-side only.
-- The built-in rate limiter is per process, so it is only a basic safeguard. Before a public launch, use a shared rate limiter and set spend limits with the provider.
-- Chat sends questions and selected public facts to Groq. Visitors should not submit personal information.
+- The built-in rate limiter is per process, so it is only a basic safeguard. A shared rate limiter and provider spend limits are recommended.
+- Chat sends questions and selected public facts to Groq. Please don't submit personal information.
 - The GitHub gallery uses the unauthenticated GitHub API, which can be rate limited. A retry button and a profile link are provided.
 
 ## ⚠️ Current Limitations
 
 - Project diagrams are conceptual illustrations, not screenshots.
-- The live Resume/JD Matcher opens in a new tab. The churn and sentiment models are not bundled into this site.
-- No model metrics are shown, because none are published yet.
+- The Resume/JD Matcher opens in a new tab. The churn and sentiment models are not bundled into this site.
+- No model metrics are shown, because none have been published yet.
+
+## 🗺️ Roadmap
+
+- [x] 3D hero, AI assistant, recruiter summary and GitHub gallery
+- [x] Resume download
+- [x] Deployed on Vercel
+- [ ] Add real project screenshots
+- [ ] Add measured evaluation metrics for the models
+- [ ] Add a shared rate limiter for the assistant
 
 ## 🛠️ Customize
 
-Edit `src/main.jsx` and `api/index.py` together so the site and the assistant's facts stay in sync. Before launching, add real screenshots, measured evaluation metrics, and a current resume PDF.
+Edit `src/main.jsx` and `api/index.py` together so the site and the assistant's facts stay in sync.
 
 ## 👤 Author
 
@@ -91,3 +115,7 @@ Edit `src/main.jsx` and `api/index.py` together so the site and the assistant's 
 
 [![GitHub](https://img.shields.io/badge/GitHub-Namanvats24-bd93f9?style=flat-square&logo=github&logoColor=white&labelColor=282a36)](https://github.com/Namanvats24)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Naman_Vats-ff79c6?style=flat-square&logo=linkedin&logoColor=white&labelColor=282a36)](https://www.linkedin.com/in/naman-vats-191954340)
+
+---
+
+<p align="center">⭐ If you like this project, give it a star! ⭐</p>
